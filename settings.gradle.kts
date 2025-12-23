@@ -13,9 +13,13 @@ pluginManagement {
     includeBuild("build-logic")
 }
 
+plugins {
+    id("ca.stellardrift.polyglot-version-catalogs") version "6.1.0"
+}
+
 rootProject.name = "Commands"
 include(":api")
 include(":common")
 include(":fabric")
-include(":forge")
+include(":neoforge")
 

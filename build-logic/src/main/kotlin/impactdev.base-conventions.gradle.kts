@@ -1,7 +1,7 @@
 plugins {
+    java
     `java-library`
     id("org.cadixdev.licenser")
-    id("net.kyori.blossom")
 }
 
 repositories {
@@ -18,6 +18,14 @@ repositories {
         mavenContent {
             snapshotsOnly()
         }
+    }
+
+    maven(url = "https://maven.neoforged.net/releases")
+}
+
+java {
+    toolchain {
+        languageVersion.set(JavaLanguageVersion.of(21))
     }
 }
 

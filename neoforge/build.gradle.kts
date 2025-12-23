@@ -5,21 +5,21 @@ plugins {
 
 architectury {
     platformSetupLoomIde()
-    forge()
+    neoForge()
 }
 
 dependencies {
-    forge("net.minecraftforge:forge:${rootProject.property("minecraft")}-${rootProject.property("forge")}")
+    neoForge(libs.neoforge)
 
     api(project(":common"))
-    modApi("org.incendo:cloud-minecraft-modded-common:2.0.0-beta.1")
+    include(modImplementation("org.incendo:cloud-neoforge:2.0.0-beta.9")!!)
 }
 
 tasks {
     processResources {
         inputs.property("version", rootProject.version)
 
-        filesMatching("fabric.mod.json") {
+        filesMatching("META-INF/neoforge.mods.toml") {
             expand("version" to rootProject.version)
         }
     }

@@ -8,9 +8,9 @@ versions:
 
   # plugins
   licenser: 0.6.1
-  shadow: 7.1.2
+  shadow: 8.1.1
   blossom: 1.3.1
-  loom: 1.5-SNAPSHOT
+  loom: 1.7-SNAPSHOT
   architectury-plugin: 3.4-SNAPSHOT
 
   # fabric/remap
@@ -19,6 +19,7 @@ versions:
 
   # forge
   forge: 1.18.2-40.1.0
+  neoforge: 21.1.66
 
   # architectury
   architectury: 6.3.49
@@ -40,13 +41,9 @@ dependencies:
     name: licenser
     version: { ref: licenser }
   shadow:
-    group: gradle.plugin.com.github.johnrengelman
+    group: com.github.johnrengelman
     name: shadow
     version: { ref: shadow }
-  blossom:
-    group: net.kyori
-    name: blossom
-    version: { ref: blossom }
   loom:
     group: dev.architectury
     name: architectury-loom
@@ -108,6 +105,12 @@ dependencies:
     group: dev.architectury
     name: architectury-forge
     version: { ref: architectury }
+
+  # neoforge
+  neoforge:
+    group: net.neoforged
+    name: neoforge
+    version: { ref: neoforge }
 
   # test
   junitEngine:

@@ -1,0 +1,23 @@
+modLoader = "javafml"
+loaderVersion = "[4.0.24,)"
+license = "MIT"
+
+[[mods]]
+modId = "impactor_command_api"
+version = "${version}"
+displayName = "Impactor"
+description = "General Purpose Minecraft API"
+
+[[dependencies.impactor_command_api]]
+modId = "minecraft"
+mandatory = true
+versionRange = "[1.21.1]"
+ordering = "NONE"
+side = "BOTH"
+
+[[dependencies.impactor_command_api]]
+modId = "neoforge"
+mandatory = true
+versionRange = "[21.1.6,)"
+ordering = "NONE"
+side = "BOTH"

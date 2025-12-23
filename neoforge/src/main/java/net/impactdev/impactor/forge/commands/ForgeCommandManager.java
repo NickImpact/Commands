@@ -23,16 +23,31 @@
  *
  */
 
-package net.impactdev.impactor.forge.commands.implementation.mixins;
+package net.impactdev.impactor.forge.commands;
 
-import net.minecraft.commands.Commands;
-import org.spongepowered.asm.mixin.Mixin;
-import org.spongepowered.asm.mixin.gen.Accessor;
+import net.impactdev.impactor.api.commands.CommandSource;
+import net.impactdev.impactor.api.logging.PluginLogger;
+import net.impactdev.impactor.api.platform.plugins.PluginMetadata;
+import net.impactdev.impactor.core.commands.manager.AbstractCommandManager;
+import net.minecraft.commands.CommandSourceStack;
+import org.incendo.cloud.CommandManager;
+import org.incendo.cloud.SenderMapper;
+import org.incendo.cloud.execution.ExecutionCoordinator;
+import org.incendo.cloud.neoforge.NeoForgeServerCommandManager;
 
-@Mixin(Commands.CommandSelection.class)
-public interface CommandSelectionAccessor {
 
-    @Accessor("includeIntegrated") boolean integrated();
+public final class ForgeCommandManager extends AbstractCommandManager {
 
-    @Accessor("includeDedicated") boolean dedicated();
+    public ForgeCommandManager(PluginMetadata metadata, PluginLogger logger) {
+        super(metadata, logger);
+        this.initialize();
+    }
+
+    @Override
+    protected CommandManager<CommandSource> create(ExecutionCoordinator<CommandSource> coordinator) {
+        final SenderMapper<CommandSourceStack, CommandSource> mapper = new ForgeSenderMapper();
+        return new NeoForgeServerCommandManager<>(coordinator, mapper);
+    }
+
 }
+

@@ -17,3 +17,9 @@ dependencies {
     minecraft("net.minecraft:minecraft:${rootProject.property("minecraft")}")
     mappings(loom.officialMojangMappings())
 }
+
+tasks {
+    remapJar {
+        archiveBaseName.set("impactor-commands-${project.name}")
+    }
+}

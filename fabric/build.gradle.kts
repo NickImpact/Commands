@@ -13,7 +13,7 @@ dependencies {
     modImplementation(fabricApi.module("fabric-lifecycle-events-v1", rootProject.property("fabric-api").toString()))
 
     api(project(":common"))
-    modImplementation("org.incendo:cloud-fabric:2.0.0-beta.2")
+    include(modImplementation("org.incendo:cloud-fabric:2.0.0-beta.9")!!)
 }
 
 tasks {

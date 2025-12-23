@@ -25,9 +25,7 @@
 
 package net.impactdev.impactor.core.commands.manager;
 
-import com.github.benmanes.caffeine.cache.Caffeine;
 import com.google.common.base.Strings;
-import com.google.common.cache.Cache;
 import com.google.common.cache.CacheBuilder;
 import com.google.common.util.concurrent.ThreadFactoryBuilder;
 import net.impactdev.impactor.api.Impactor;
@@ -57,10 +55,8 @@ import org.incendo.cloud.exception.handling.ExceptionController;
 import org.incendo.cloud.execution.ExecutionCoordinator;
 import org.incendo.cloud.minecraft.extras.AudienceProvider;
 import org.incendo.cloud.minecraft.extras.MinecraftExceptionHandler;
-import org.incendo.cloud.processors.cache.CaffeineCache;
 import org.incendo.cloud.processors.cache.GuavaCache;
 import org.incendo.cloud.processors.confirmation.ConfirmationConfiguration;
-import org.incendo.cloud.processors.confirmation.ConfirmationContext;
 import org.incendo.cloud.processors.confirmation.ConfirmationManager;
 import org.incendo.cloud.setting.Configurable;
 import org.jetbrains.annotations.Nullable;
@@ -76,7 +72,7 @@ import static net.kyori.adventure.text.Component.text;
 public abstract class AbstractCommandManager implements ImpactorCommandManager {
 
     private static final ExecutorService EXECUTOR = Executors.newFixedThreadPool(
-            Runtime.getRuntime().availableProcessors(),
+            4,
             new ThreadFactoryBuilder()
                     .setNameFormat("Impactor Command Executor: %d")
                     .setDaemon(true)
@@ -94,7 +90,7 @@ public abstract class AbstractCommandManager implements ImpactorCommandManager {
 
         ExecutionCoordinator<CommandSource> executor = ExecutionCoordinator.<CommandSource>builder().executor(EXECUTOR).build();
         this.manager = this.create(executor);
-        this.confirmations = ConfirmationManager.of(ConfirmationConfiguration.<CommandSource>builder()
+        this.confirmations = ConfirmationManager.confirmationManager(ConfirmationConfiguration.<CommandSource>builder()
                 .cache(GuavaCache.of(CacheBuilder.newBuilder().expireAfterWrite(30, TimeUnit.SECONDS).build()))
                 .noPendingCommandNotifier(source -> source.sendMessage(text("No pending confirmations available...").color(NamedTextColor.RED)))
                 .confirmationRequiredNotifier((source, context) -> {
@@ -104,7 +100,6 @@ public abstract class AbstractCommandManager implements ImpactorCommandManager {
         );
         this.manager.registerCommandPostProcessor(this.confirmations.createPostprocessor());
 
-        logger.info("" + (this.manager instanceof BrigadierManagerHolder));
         if(this.manager instanceof BrigadierManagerHolder<?,?> holder && holder.hasBrigadierManager()) {
             @SuppressWarnings("unchecked")
             CloudBrigadierManager<CommandSource, ?> brigadier = (CloudBrigadierManager<CommandSource, ?>) holder.brigadierManager();
