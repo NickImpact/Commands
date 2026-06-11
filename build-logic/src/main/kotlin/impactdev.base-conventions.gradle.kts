@@ -1,7 +1,7 @@
 plugins {
     java
     `java-library`
-    id("org.cadixdev.licenser")
+//    id("org.cadixdev.licenser")
 }
 
 repositories {
@@ -21,11 +21,13 @@ repositories {
     }
 
     maven(url = "https://maven.neoforged.net/releases")
+    maven(url = "https://jitpack.io")
+    mavenLocal()
 }
 
 java {
     toolchain {
-        languageVersion.set(JavaLanguageVersion.of(21))
+        languageVersion.set(JavaLanguageVersion.of(25))
     }
 }
 
@@ -34,16 +36,16 @@ version = rootProject.version
 tasks {
     withType<JavaCompile> {
         options.encoding = "UTF-8"
-        dependsOn(updateLicenses)
+//        dependsOn(updateLicenses)
         finalizedBy(test)
     }
 }
 
-license {
-    header(rootProject.file("HEADER.txt"))
-    properties {
-        this.set("name", "ImpactDev Command Manager")
-        this.set("url", "https://github.com/NickImpact/Impactor/")
-        this.set("year", 2023)
-    }
-}
+//license {
+//    header(rootProject.file("HEADER.txt"))
+//    properties {
+//        this.set("name", "ImpactDev Command Manager")
+//        this.set("url", "https://github.com/NickImpact/Impactor/")
+//        this.set("year", 2023)
+//    }
+//}

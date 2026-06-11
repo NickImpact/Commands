@@ -10,9 +10,10 @@ architectury {
 
 dependencies {
     neoForge(libs.neoforge)
+    implementation("com.mojang:brigadier:1.3.10")
 
     api(project(":common"))
-    include(modImplementation("org.incendo:cloud-neoforge:2.0.0-beta.9")!!)
+    include(implementation("org.incendo:cloud-neoforge:2.0.0-beta.16")!!)
 }
 
 tasks {

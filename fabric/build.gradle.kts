@@ -9,11 +9,12 @@ architectury {
 }
 
 dependencies {
-    modImplementation("net.fabricmc:fabric-loader:${rootProject.property("fabric-loader")}")
-    modImplementation(fabricApi.module("fabric-lifecycle-events-v1", rootProject.property("fabric-api").toString()))
+    implementation("net.fabricmc:fabric-loader:${rootProject.property("fabric-loader")}")
+    implementation(fabricApi.module("fabric-lifecycle-events-v1", rootProject.property("fabric-api").toString()))
+    implementation("com.mojang:brigadier:1.3.10")
 
     api(project(":common"))
-    include(modImplementation("org.incendo:cloud-fabric:2.0.0-beta.9")!!)
+    include(implementation("org.incendo:cloud-fabric:2.0.0-beta.16")!!)
 }
 
 tasks {
