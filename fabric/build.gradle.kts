@@ -14,7 +14,9 @@ dependencies {
     implementation("com.mojang:brigadier:1.3.10")
 
     api(project(":common"))
-    include(implementation("org.incendo:cloud-fabric:2.0.0-beta.16")!!)
+    include(implementation("org.incendo:cloud-fabric:2.0.0-beta.16") {
+        exclude("net.fabricmc.fabric-api")
+    }!!)
 }
 
 tasks {
